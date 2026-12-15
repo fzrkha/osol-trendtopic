@@ -85,7 +85,7 @@ class MainController extends Controller
 
         if ($tweets->isEmpty()) {
             return redirect('/dataset')
-                ->with('success', 'Belum ada tweet yang bisa diproses.');
+                ->with('error', 'Belum ada tweet yang bisa diproses.');
         }
 
         foreach ($tweets as $tweet) {
@@ -114,7 +114,7 @@ class MainController extends Controller
 
         if ($tweets->isEmpty()) {
             return redirect('/preprocessing')
-                ->with('success', 'Belum ada teks bersih yang bisa diekstrak.');
+                ->with('error', 'Belum ada teks bersih yang bisa diekstrak.');
         }
 
         DB::transaction(function () use ($tweets, $service) {
