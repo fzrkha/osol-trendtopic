@@ -27,13 +27,35 @@ class MainController extends Controller
         ));
     }
 
-    public function dataset()
+    public function dataset(Request $request)
     {
-        $tweets = DB::table('tweets')
-            ->orderBy('tanggal', 'desc')
-            ->paginate(10);
+        $query = DB::table('tweets');
 
-        return view('dataset', compact('tweets'));
+        // Filter timeslot
+        if ($request->filled('timeslot')) {
+            $query->where('timeslot', $request->timeslot);
+        }
+
+        // Sorting timeslot
+        $sort = $request->get('sort', 'desc');
+
+        if (!in_array($sort, ['asc', 'desc'])) {
+            $sort = 'desc';
+        }
+
+        $query->orderBy('timeslot', $sort)
+            ->orderBy('tanggal', 'desc');
+
+        $tweets = $query->paginate(10)->withQueryString();
+
+        // Daftar timeslot untuk filter
+        $timeslots = DB::table('tweets')
+            ->select('timeslot')
+            ->distinct()
+            ->orderBy('timeslot', 'asc')
+            ->pluck('timeslot');
+
+        return view('dataset', compact('tweets', 'timeslots'));
     }
 
     public function preprocessing()
