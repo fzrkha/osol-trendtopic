@@ -1,0 +1,102 @@
+
+@extends('layouts.app')
+
+@section('title', 'Dataset - OSOL TrendTopic')
+
+@section('content')
+
+<div class="container py-5">
+
+    {{-- Header --}}
+    <div class="mb-4">
+        <h2 class="fw-bold mb-1">Dataset</h2>
+        <p class="text-muted mb-0">
+            Kelola dan masukkan dataset tweet melalui file CSV.
+        </p>
+    </div>
+
+    {{-- Upload CSV --}}
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+            <h5 class="fw-bold mb-1">Import Dataset</h5>
+            <p class="text-muted small mb-3">
+                Unggah dataset dalam format CSV.
+            </p>
+
+            <form action="/upload-csv" method="POST" enctype="multipart/form-data">
+                @csrf
+
+                <div class="mb-3">
+                    <label for="file" class="form-label">Pilih File CSV</label>
+                    <input
+                        type="file"
+                        name="file"
+                        id="file"
+                        class="form-control"
+                        accept=".csv"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-dark">
+                    Import Dataset
+                </button>
+            </form>
+        </div>
+    </div>
+
+    {{-- Tabel Tweet --}}
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+
+            <div class="mb-3">
+                <h5 class="fw-bold mb-1">Data Tweet</h5>
+                <p class="text-muted small mb-0">
+                    Daftar tweet yang sudah tersimpan di database.
+                </p>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>No.</th>
+                            <th>Text</th>
+                            <th>Tanggal</th>
+                            <th>Timeslot</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @forelse ($tweets as $tweet)
+                            <tr>
+                                <td>{{ $loop->iteration + ($tweets->currentPage() - 1) * $tweets->perPage() }}</td>
+                                <td>{{ $tweet->text }}</td>
+                                <td>{{ $tweet->tanggal }}</td>
+                                <td>
+                                    <span class="badge text-bg-secondary">
+                                        {{ $tweet->timeslot }}
+                                    </span>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">
+                                    Belum ada data tweet.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-3">
+                {{ $tweets->links() }}
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+@endsection
