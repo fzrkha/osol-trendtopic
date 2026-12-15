@@ -41,6 +41,30 @@
 
             </div>
 
+            <form action="/preprocessing" method="GET" class="d-flex gap-2 mb-3">
+
+                <select name="status" class="form-select" style="max-width: 220px;">
+                    <option value="">Semua Data</option>
+
+                    <option value="belum" {{ request('status') == 'belum' ? 'selected' : '' }}>
+                        Belum Preprocessing
+                    </option>
+
+                    <option value="sudah" {{ request('status') == 'sudah' ? 'selected' : '' }}>
+                        Sudah Preprocessing
+                    </option>
+                </select>
+
+                <button type="submit" class="btn btn-primary">
+                    Filter
+                </button>
+
+                <a href="/preprocessing" class="btn btn-secondary">
+                    Reset
+                </a>
+
+            </form>
+
             <div class="table-responsive">
                 <table class="table table-hover align-middle">
                     <thead class="table-light">

@@ -63,41 +63,6 @@
         </div>
     </div>
 
-    <form action="/dataset" method="GET" class="d-flex gap-2 mb-3">
-
-        <!-- Filter Timeslot -->
-        <select name="timeslot" class="form-select" style="max-width: 180px;">
-            <option value="">Semua Timeslot</option>
-
-            @foreach($timeslots as $slot)
-                <option value="{{ $slot }}"
-                    {{ request('timeslot') == $slot ? 'selected' : '' }}>
-                    Timeslot {{ $slot }}
-                </option>
-            @endforeach
-        </select>
-
-        <!-- Sorting Timeslot -->
-        <select name="sort" class="form-select" style="max-width: 180px;">
-            <option value="desc" {{ request('sort', 'desc') == 'desc' ? 'selected' : '' }}>
-                Timeslot Terbaru
-            </option>
-
-            <option value="asc" {{ request('sort') == 'asc' ? 'selected' : '' }}>
-                Timeslot Terlama
-            </option>
-        </select>
-
-        <button type="submit" class="btn btn-primary">
-            Terapkan
-        </button>
-
-        <a href="/dataset" class="btn btn-secondary">
-            Reset
-        </a>
-
-    </form>
-
     {{-- Tabel Tweet --}}
     <div class="card border-0 shadow-sm">
         <div class="card-body p-4">
@@ -119,6 +84,41 @@
                     </button>
                 </form>
             </div>
+
+            <form action="/dataset" method="GET" class="d-flex gap-2 mb-3">
+
+                <!-- Filter Timeslot -->
+                <select name="timeslot" class="form-select" style="max-width: 180px;">
+                    <option value="">Semua Timeslot</option>
+
+                    @foreach($timeslots as $slot)
+                        <option value="{{ $slot }}"
+                            {{ request('timeslot') == $slot ? 'selected' : '' }}>
+                            Timeslot {{ $slot }}
+                        </option>
+                    @endforeach
+                </select>
+
+                <!-- Sorting Timeslot -->
+                <select name="sort" class="form-select" style="max-width: 180px;">
+                    <option value="desc" {{ request('sort', 'desc') == 'desc' ? 'selected' : '' }}>
+                        Timeslot Terbaru
+                    </option>
+
+                    <option value="asc" {{ request('sort') == 'asc' ? 'selected' : '' }}>
+                        Timeslot Terlama
+                    </option>
+                </select>
+
+                <button type="submit" class="btn btn-primary">
+                    Terapkan
+                </button>
+
+                <a href="/dataset" class="btn btn-secondary">
+                    Reset
+                </a>
+
+            </form>
 
             <div class="table-responsive">
                 <table class="table table-hover align-middle">

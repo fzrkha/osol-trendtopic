@@ -58,11 +58,20 @@ class MainController extends Controller
         return view('dataset', compact('tweets', 'timeslots'));
     }
 
-    public function preprocessing()
+    public function preprocessing(Request $request)
     {
-        $tweets = DB::table('tweets')
+        $query = DB::table('tweets');
+
+        if ($request->status == 'sudah') {
+            $query->whereNotNull('text_preprocessing');
+        } elseif ($request->status == 'belum') {
+            $query->whereNull('text_preprocessing');
+        }
+
+        $tweets = $query
             ->orderBy('tanggal', 'desc')
-            ->paginate(10);
+            ->paginate(10)
+            ->withQueryString();
 
         return view('preprocessing', compact('tweets'));
     }
