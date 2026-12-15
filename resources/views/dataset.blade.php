@@ -91,6 +91,7 @@
                         <tr>
                             <th>No.</th>
                             <th>Text</th>
+                            <th>Text Preprocessing</th>
                             <th>Tanggal</th>
                             <th>Timeslot</th>
                         </tr>
@@ -101,6 +102,7 @@
                             <tr>
                                 <td>{{ $loop->iteration + ($tweets->currentPage() - 1) * $tweets->perPage() }}</td>
                                 <td>{{ $tweet->text }}</td>
+                                <td>{{ $tweet->text_preprocessing ?? '-' }}</td>
                                 <td>{{ $tweet->tanggal }}</td>
                                 <td>
                                     <span class="badge text-bg-secondary">
@@ -110,7 +112,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="text-center text-muted py-4">
+                                <td colspan="5" class="text-center text-muted py-4">
                                     Belum ada data tweet.
                                 </td>
                             </tr>

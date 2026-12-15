@@ -9,3 +9,6 @@ Route::get('/', [MainController::class, 'index']);
 Route::get('/dataset', [MainController::class, 'dataset']);
 Route::post('/upload-csv', [DatasetController::class, 'upload']);
 Route::post('/delete-dataset', [DatasetController::class, 'delete']);
+
+Route::get('/preprocessing', [MainController::class, 'preprocessing']);
+Route::post('/preprocessing/run', [MainController::class, 'runPreprocessing']);

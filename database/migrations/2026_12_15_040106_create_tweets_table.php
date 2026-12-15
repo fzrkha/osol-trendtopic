@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('tweets', function (Blueprint $table) {
             $table->text('text');
+            $table->text('text_preprocessing')->nullable();
             $table->dateTime('tanggal');
             $table->integer('timeslot');
         });

@@ -25,8 +25,13 @@
                     <li class="nav-item">
                         <a class="nav-link {{ request()->is('/') ? 'active' : '' }}" href="/">Dashboard</a>
                     </li>
+
                     <li class="nav-item">
                         <a class="nav-link {{ request()->is('dataset') ? 'active' : '' }}" href="/dataset">Dataset</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->is('preprocessing') ? 'active' : '' }}" href="/preprocessing">Preprocessing</a>
                     </li>
                 </ul>
             </div>
