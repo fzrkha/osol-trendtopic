@@ -33,6 +33,10 @@
                     <li class="nav-item">
                         <a class="nav-link {{ request()->is('preprocessing') ? 'active' : '' }}" href="/preprocessing">Preprocessing</a>
                     </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->is('ngrams') ? 'active' : '' }}" href="/ngrams">BnGrams</a>
+                    </li>
                 </ul>
             </div>
         </div>

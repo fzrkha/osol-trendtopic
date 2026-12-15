@@ -12,3 +12,6 @@ Route::post('/delete-dataset', [DatasetController::class, 'delete']);
 
 Route::get('/preprocessing', [MainController::class, 'preprocessing']);
 Route::post('/preprocessing/run', [MainController::class, 'runPreprocessing']);
+
+Route::get('/ngrams', [MainController::class, 'ngrams']);
+Route::post('/ngrams/run', [MainController::class, 'runNgrams']);

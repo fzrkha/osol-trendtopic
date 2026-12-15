@@ -15,6 +15,8 @@ return new class extends Migration
             $table->text('text');
             $table->text('text_preprocessing')->nullable();
             $table->dateTime('tanggal');
+            $table->text('bigram')->nullable();
+            $table->text('trigram')->nullable();
             $table->integer('timeslot');
         });
     }

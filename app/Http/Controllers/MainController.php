@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Services\PreprocessingService;
+use App\Services\NgramsService;
 
 class MainController extends Controller
 {
@@ -83,8 +84,8 @@ class MainController extends Controller
             ->get();
 
         if ($tweets->isEmpty()) {
-            return redirect('/preprocessing')
-                ->with('success', 'Semua tweet sudah diproses.');
+            return redirect('/dataset')
+                ->with('success', 'Belum ada tweet yang bisa diproses.');
         }
 
         foreach ($tweets as $tweet) {
@@ -102,5 +103,56 @@ class MainController extends Controller
 
         return redirect('/preprocessing')
             ->with('success', 'Preprocessing berhasil dilakukan.');
+    }
+
+    public function runNgrams(NgramsService $service)
+    {
+        $tweets = DB::table('tweets')
+            ->whereNotNull('text_preprocessing')
+            ->where('text_preprocessing', '!=', '')
+            ->get();
+
+        if ($tweets->isEmpty()) {
+            return redirect('/preprocessing')
+                ->with('success', 'Belum ada teks bersih yang bisa diekstrak.');
+        }
+
+        DB::transaction(function () use ($tweets, $service) {
+
+            foreach ($tweets as $tweet) {
+
+                $result = $service->extract(
+                    $tweet->text_preprocessing
+                );
+
+                DB::table('tweets')
+                    ->where('text', $tweet->text)
+                    ->where('tanggal', $tweet->tanggal)
+                    ->where('timeslot', $tweet->timeslot)
+                    ->where('text_preprocessing', $tweet->text_preprocessing)
+                    ->update([
+                        'bigram' => json_encode(
+                            $result['bigram'],
+                            JSON_UNESCAPED_UNICODE
+                        ),
+                        'trigram' => json_encode(
+                            $result['trigram'],
+                            JSON_UNESCAPED_UNICODE
+                        )
+                    ]);
+            }
+        });
+
+        return redirect('/ngrams')
+            ->with('success', 'Ekstraksi Bigram dan Trigram berhasil.');
+    }
+
+    public function ngrams()
+    {
+        $tweets = DB::table('tweets')
+            ->orderBy('tanggal', 'desc')
+            ->paginate(10);
+
+        return view('ngrams', compact('tweets'));
     }
 }
