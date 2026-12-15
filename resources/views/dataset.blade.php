@@ -15,6 +15,24 @@
         </p>
     </div>
 
+    @if (session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @if (session('error'))
+        <div class="alert alert-danger">
+            {{ session('error') }}
+        </div>
+    @endif
+
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            {{ $errors->first() }}
+        </div>
+    @endif
+
     {{-- Upload CSV --}}
     <div class="card border-0 shadow-sm mb-4">
         <div class="card-body p-4">
@@ -49,11 +67,22 @@
     <div class="card border-0 shadow-sm">
         <div class="card-body p-4">
 
-            <div class="mb-3">
-                <h5 class="fw-bold mb-1">Data Tweet</h5>
-                <p class="text-muted small mb-0">
-                    Daftar tweet yang sudah tersimpan di database.
-                </p>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h5 class="fw-bold mb-1">Data Tweet</h5>
+                    <p class="text-muted small mb-0">
+                        Daftar tweet yang sudah tersimpan di database.
+                    </p>
+                </div>
+
+                <form action="/delete-dataset" method="POST"
+                    onsubmit="return confirm('Yakin ingin menghapus seluruh data tweet?')">
+                    @csrf
+
+                    <button type="submit" class="btn btn-danger btn-sm">
+                        Hapus Seluruh Data
+                    </button>
+                </form>
             </div>
 
             <div class="table-responsive">
@@ -91,7 +120,7 @@
             </div>
 
             <div class="mt-3">
-                {{ $tweets->links() }}
+                {{ $tweets->links('pagination::bootstrap-5') }}
             </div>
 
         </div>
