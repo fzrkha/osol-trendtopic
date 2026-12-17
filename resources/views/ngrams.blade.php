@@ -10,7 +10,7 @@
     <div class="mb-4">
         <h2 class="fw-bold mb-1">N-Grams</h2>
         <p class="text-muted mb-0">
-            Proses ekstraksi Bigram dan Trigram dari hasil preprocessing.
+            Proses ekstraksi Bigram dari hasil preprocessing.
         </p>
     </div>
 
