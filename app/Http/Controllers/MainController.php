@@ -151,7 +151,8 @@ class MainController extends Controller
             ->orderBy('tanggal', 'desc')
             ->paginate(10);
 
-        $bigram = DB::table('bigrams');
+        $bigram = DB::table('bigrams')
+            ->paginate(10);
 
         return view('ngrams', compact('tweets', 'bigram'));
     }

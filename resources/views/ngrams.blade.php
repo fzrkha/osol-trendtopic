@@ -37,19 +37,7 @@
 
             <div class="d-flex justify-content-between align-items-center mb-3">
 
-                <h5 class="mb-0">Ekstraksi N-Grams</h5>
-
-                <form action="/ngrams/run" method="POST" id="ngramsForm">
-                    @csrf
-
-                    <button type="submit" class="btn btn-primary" id="ngramsButton">
-                        <span id="buttonText">Mulai Ekstraksi</span>
-
-                        <span id="loadingSpinner" class="spinner-border spinner-border-sm ms-2 d-none"
-                            role="status">
-                        </span>
-                    </button>
-                </form>
+                <h5 class="mb-0">Data</h5>
 
             </div>
 
@@ -60,8 +48,6 @@
                             <th>No.</th>
                             <th>Full Text</th>
                             <th>Preprocessing</th>
-                            <th>Bigram</th>
-                            <th>Trigram</th>
                         </tr>
                     </thead>
 
@@ -90,6 +76,64 @@
 
             <div class="mt-3">
                 {{ $tweets->links('pagination::bootstrap-5') }}
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mt-5">
+        <div class="card-body p-4">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+
+                <h5 class="mb-0">Ekstraksi N-Grams</h5>
+
+                <form action="/ngrams/run" method="POST" id="ngramsForm">
+                    @csrf
+
+                    <button type="submit" class="btn btn-primary" id="ngramsButton">
+                        <span id="buttonText">Mulai Ekstraksi</span>
+
+                        <span id="loadingSpinner" class="spinner-border spinner-border-sm ms-2 d-none"
+                            role="status">
+                        </span>
+                    </button>
+                </form>
+
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>No.</th>
+                            <th>Bigram</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @forelse ($bigram as $item)
+
+                            <tr>
+                                <td>
+                                    {{ $loop->iteration }}
+                                </td>
+
+                                <td>{{ $item->bigram ?? '-' }}</td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">
+                                    Ekstraksi belum dilakukan.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-3">
+                {{ $bigram->links('pagination::bootstrap-5') }}
             </div>
 
         </div>
