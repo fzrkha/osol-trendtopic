@@ -12,12 +12,10 @@ class NgramsService
         $words = preg_split('/\s+/u', trim($text));
 
         $bigram = [];
-        $trigram = [];
 
         if (count($words) < 2 || $words[0] === '') {
             return [
-                'bigram' => [],
-                'trigram' => []
+                'bigram' => []
             ];
         }
 
@@ -26,14 +24,8 @@ class NgramsService
             $bigram[] = $words[$i] . ' ' . $words[$i + 1];
         }
 
-        // Ekstraksi Trigram: 3 kata berurutan
-        for ($i = 0; $i < count($words) - 2; $i++) {
-            $trigram[] = $words[$i] . ' ' . $words[$i + 1] . ' ' . $words[$i + 2];
-        }
-
         return [
             'bigram' => $bigram,
-            'trigram' => $trigram
         ];
     }
 }

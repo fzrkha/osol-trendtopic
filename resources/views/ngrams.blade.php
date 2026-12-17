@@ -67,10 +67,6 @@
 
                     <tbody>
                         @forelse ($tweets as $tweet)
-                            @php
-                                $bigram = json_decode($tweet->bigram, true) ?? [];
-                                $trigram = json_decode($tweet->trigram, true) ?? [];
-                            @endphp
 
                             <tr>
                                 <td>
@@ -80,22 +76,6 @@
                                 <td>{{ $tweet->text }}</td>
 
                                 <td>{{ $tweet->text_preprocessing ?? '-' }}</td>
-
-                                <td>
-                                    @forelse ($bigram as $item)
-                                        <span class="badge bg-primary mb-1">{{ $item }}</span>
-                                    @empty
-                                        -
-                                    @endforelse
-                                </td>
-
-                                <td>
-                                    @forelse ($trigram as $item)
-                                        <span class="badge bg-success mb-1">{{ $item }}</span>
-                                    @empty
-                                        -
-                                    @endforelse
-                                </td>
                             </tr>
                         @empty
                             <tr>

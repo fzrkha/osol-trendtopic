@@ -125,26 +125,24 @@ class MainController extends Controller
                     $tweet->text_preprocessing
                 );
 
-                DB::table('tweets')
-                    ->where('text', $tweet->text)
-                    ->where('tanggal', $tweet->tanggal)
-                    ->where('timeslot', $tweet->timeslot)
-                    ->where('text_preprocessing', $tweet->text_preprocessing)
-                    ->update([
-                        'bigram' => json_encode(
-                            $result['bigram'],
-                            JSON_UNESCAPED_UNICODE
-                        ),
-                        'trigram' => json_encode(
-                            $result['trigram'],
-                            JSON_UNESCAPED_UNICODE
-                        )
-                    ]);
+                // DB::table('tweets')
+                //     ->where('text', $tweet->text)
+                //     ->where('tanggal', $tweet->tanggal)
+                //     ->where('timeslot', $tweet->timeslot)
+                //     ->where('text_preprocessing', $tweet->text_preprocessing)
+                //     ->update([
+                //         'bigram' => json_encode(
+                //             $result['bigram'],
+                //             JSON_UNESCAPED_UNICODE
+                //         )
+                //     ]);
+
+                DB::table('bigrams')->insert($result['bigram']);
             }
         });
 
         return redirect('/ngrams')
-            ->with('success', 'Ekstraksi Bigram dan Trigram berhasil.');
+            ->with('success', 'Ekstraksi Bigram berhasil.');
     }
 
     public function ngrams()
@@ -153,6 +151,8 @@ class MainController extends Controller
             ->orderBy('tanggal', 'desc')
             ->paginate(10);
 
-        return view('ngrams', compact('tweets'));
+        $bigram = DB::table('bigrams');
+
+        return view('ngrams', compact('tweets', 'bigram'));
     }
 }
