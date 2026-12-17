@@ -70,6 +70,8 @@ class DatasetController extends Controller
 
     public function delete()
     {
+        DB::table('bigrams')->delete();
+
         DB::transaction(function () {
             DB::table('tweets')->delete();
 
